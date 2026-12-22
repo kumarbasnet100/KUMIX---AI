@@ -168,3 +168,10 @@
         gap: 5px;
     }
 }
+
+.markdown { flex: 1; min-width: 0; line-height: 1.8; }
+.markdown h1, .markdown h2, .markdown h3 { margin: 20px 0 8px; }
+.markdown p, .markdown ul, .markdown ol { margin-bottom: 12px; }
+.markdown ul, .markdown ol { padding-left: 24px; }
+.markdown hr { margin: 16px 0; }
+.markdown pre { background: #f0f4f9; padding: 12px; border-radius: 8px; overflow-x: auto; }
