@@ -3,11 +3,13 @@
     display: inline-flex;
     flex-direction: column;
     justify-content: space-between;
-    background: #f0f4f9;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
     padding: 25px 15px;
 }
 .sidebar img{
     width: 20px;
+    filter: brightness(0) invert(1);
 }
 .sidebar .menu{
     display: block;
@@ -21,10 +23,13 @@
     margin-top: 50px;
     padding: 10px 15px;
     border-radius: 50px;
-    background-color: #e6eaf1;
+    background-color: var(--surface);
     font-size: 14px;
-    color: gray;
+    color: var(--muted);
     cursor: pointer;
+}
+.sidebar .new-chat:hover{
+    box-shadow: var(--glow);
 }
 .sidebar .recent{
     display: flex;
@@ -42,11 +47,11 @@
     padding: 10px;
     padding-right: 40px;
     border-radius: 50px;
-    color: #282828;
+    color: var(--text);
     cursor: pointer;
 }
 .sidebar .recent-entry:hover{
-    background-color: #e2e6eb;
+    background-color: var(--hover);
 }
 .sidebar .bottom{
     display: flex;

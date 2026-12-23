@@ -12,7 +12,13 @@ const generationConfig = {
   responseMimeType: "text/plain",
 };
 
-async function run(prompt, history = []) {
+// turns a data URL into the format Gemini expects
+export const imagePart = (dataUrl) => {
+  const [meta, data] = dataUrl.split(",");
+  return { inlineData: { data, mimeType: meta.slice(5, meta.indexOf(";")) } };
+};
+
+async function run(prompt, history = [], image = null) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const chatSession = model.startChat({
@@ -20,7 +26,9 @@ async function run(prompt, history = []) {
         history,
       });
 
-      const result = await chatSession.sendMessage(prompt);
+      const result = await chatSession.sendMessage(
+        image ? [{ text: prompt }, imagePart(image)] : prompt
+      );
       return result.response.text();
     } catch (error) {
       // retry only when the server is busy

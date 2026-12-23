@@ -10,7 +10,7 @@
     align-items: center;
     font-size: 22px;
     padding: 20px;
-    color: #585858;
+    color: var(--text);
 }
 .main .nav img{
     width: 40px;
@@ -23,12 +23,12 @@
 .main .greet{
     margin: 50px 0;
     font-size: 56px;
-    color: #c4c7c5;
+    color: var(--muted);
     font-weight: 500;
     padding: 20px;
 }
 .main .greet span{
-    background: -webkit-linear-gradient(16deg,#4b90ff,#ff5546);
+    background: -webkit-linear-gradient(16deg,#818cf8,#c4b5fd);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -41,15 +41,16 @@
 .main .card{
     height: 200px;
     padding: 15px;
-    background-color: #f0f4f9;
-    border-radius: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
     position: relative;
     cursor: pointer;
 }
 .main .card img{
     width: 35px;
     padding: 5px;
-    background-color: white;
+    background-color: var(--accent);
     position: absolute;
     border-radius: 20px;
     bottom: 10px;
@@ -57,10 +58,11 @@
 }
 .main .card p{
     font-size: 17px;
-    color: #585858;
+    color: var(--text);
 }
 .main .card:hover{
-    background-color: #dfe4ea;
+    background-color: var(--hover);
+    border-color: var(--accent);
 }
 .main-bottom{
     position: absolute;
@@ -75,13 +77,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background-color: #f0f4f9;
+    background-color: var(--surface);
     padding: 10px 20px;
+    border: 1px solid var(--border);
     border-radius: 50px;
 }
 .search-box img{
     width: 24px;
     cursor: pointer;
+    filter: brightness(0) invert(1);
 }
 .search-box input{
     flex: 1;
@@ -90,6 +94,7 @@
     outline: none;
     padding: 8px;
     font-size: 18px;
+    color: var(--text);
 }
 .search-box div{
     display: flex;
@@ -128,24 +133,41 @@
 .loader{
     width: 100%;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.loader p{
+    width: 100%;
+    color: var(--muted);
 }
 .loader hr{
-    border-radius: 4px;
+    width: 14px;
+    height: 14px;
     border: none;
-    background-color: #f6f7f8;
-    background: linear-gradient(to right,rgb(0, 51, 128),#ffffff,rgb(0, 55, 128));
-    background-size: 800px 50px;
-    height: 20px;
-    animation: loader 3s infinite linear;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: var(--glow);
+    animation: loader 1.2s infinite ease-in-out;
+}
+.loader hr:nth-of-type(2){
+    background: #9b8afb;
+    box-shadow: none;
+    animation-delay: 0.15s;
+}
+.loader hr:nth-of-type(3){
+    background: var(--accent-2);
+    box-shadow: none;
+    animation-delay: 0.3s;
 }
 @keyframes loader {
-    0%{
-        background-position: -800px 0px;
+    0%, 60%, 100%{
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
     }
-    100%{
-        background-position: 800px 0px;
+    30%{
+        transform: translateY(-10px) scale(1.15);
+        opacity: 1;
     }
 }
 .result-data p{
@@ -174,4 +196,20 @@
 .markdown p, .markdown ul, .markdown ol { margin-bottom: 12px; }
 .markdown ul, .markdown ol { padding-left: 24px; }
 .markdown hr { margin: 16px 0; }
-.markdown pre { background: #f0f4f9; padding: 12px; border-radius: 8px; overflow-x: auto; }
+.markdown pre { background: var(--sidebar); border: 1px solid var(--border); padding: 12px; border-radius: 8px; overflow-x: auto; }
+.markdown table { border-collapse: collapse; margin-bottom: 12px; }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 12px; }
+.markdown th { background: var(--surface); }
+.search-box:focus-within { border-color: var(--accent); }
+.main .bottom-info { color: var(--muted); }
+.result img.attached { display: block; width: auto; max-width: 260px; max-height: 260px; margin: 0 0 20px 60px; border-radius: 12px; }
+.preview { display: flex; align-items: start; gap: 6px; margin-bottom: 8px; }
+.main-bottom .preview img { width: auto; height: 70px; border-radius: 10px; }
+.preview button { width: 24px; height: 24px; border: none; border-radius: 50%; background: var(--hover); color: var(--text); cursor: pointer; }
+.search-box img.listening { border-radius: 50%; outline: 2px solid; outline-offset: 5px; animation: micPulse 1s infinite alternate; }
+@keyframes micPulse { from { opacity: 0.4; } to { opacity: 1; } }
+.main .nav p { color: var(--accent); font-weight: 600; }
+.main .card { transition: box-shadow 0.2s, border-color 0.2s; }
+.main .card:hover { box-shadow: var(--glow); }
+.search-box:focus-within { box-shadow: var(--glow); }
+.stop-voice { display: block; margin: 0 auto 8px; padding: 6px 16px; border: 1px solid var(--accent); border-radius: 20px; background: var(--surface); color: var(--text); cursor: pointer; }

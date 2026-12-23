@@ -6,6 +6,26 @@
     box-sizing: border-box;
     font-family: "Outfit", serif;
 }
+:root{
+    color-scheme: dark;
+    --bg: #0f1226;
+    --sidebar: #0a0c1b;
+    --surface: #1a1e3a;
+    --hover: #242a4f;
+    --border: #2c3157;
+    --text: #eef0ff;
+    --muted: #a5abd0;
+    --accent: #818cf8;
+    --accent-2: #a78bfa;
+    --glow: 0 4px 16px rgba(129, 140, 248, 0.25);
+}
+body{
+    background-color: var(--bg);
+    color: var(--text);
+}
+a{
+    color: var(--accent);
+}
 #root{
     min-height: 100vh;
     display: flex;
