@@ -10,6 +10,7 @@ const Main = ()=> {
 
   const {onSent, messages, pending, error, setInput, input, image, setImage, pendingImage} = useContext(Context)
   const fileRef = useRef(null)
+  const inputRef = useRef(null)
   const [imageError, setImageError] = useState('')
 
   // shrink the picked image so it uploads quickly
@@ -233,8 +234,15 @@ const Main = ()=> {
           {speaking && (
             <button type="button" className="stop-voice" onClick={stopSpeaking}>Stop voice</button>
           )}
-          <div className="search-box">
+          <div
+            className="search-box"
+            onClick={(e)=>{
+              // focus the prompt from anywhere in the box, except the icons
+              if (!e.target.closest('img, input')) inputRef.current.focus()
+            }}
+          >
             <input
+              ref={inputRef}
               onChange={(e)=>setInput(e.target.value)}
               onKeyDown={(e)=>e.key === 'Enter' && send()}
               value={input}

@@ -81,6 +81,7 @@
     padding: 10px 20px;
     border: 1px solid var(--border);
     border-radius: 50px;
+    cursor: text;
 }
 .search-box img{
     width: 24px;
@@ -180,8 +181,7 @@
         display: none;
     }
     .main-bottom input{
-        flex: none;
-        width: 150px;
+        min-width: 0;
     }
     .main-bottom img{
         width: 20px;
